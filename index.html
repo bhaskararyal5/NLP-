@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emotion Reader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-emotion="none" data-max="1000">
+  <main>
+    <header>
+      <h1>How does this sentence feel?</h1>
+      <p class="lede">Write a sentence about how you feel. The model reads it and tells you which emotion it expresses.</p>
+    </header>
+
+    <section aria-label="Your text">
+      <label for="input" class="sr-only">Text to analyze</label>
+      <textarea id="input" rows="4" maxlength="1000" placeholder="I can't believe how much I miss everyone since I moved away…" autofocus></textarea>
+      <div class="tools">
+        <div class="examples" id="examples">
+          <button type="button" data-text="I feel so happy and grateful for everything today">Happy</button>
+          <button type="button" data-text="I am furious that they ignored my complaint again">Furious</button>
+          <button type="button" data-text="I feel terrified walking home alone at night">Terrified</button>
+          <button type="button" data-text="I miss her so much and feel completely hopeless">Heartbroken</button>
+          <button type="button" data-text="I feel so loved and cared for by my family">Loved</button>
+          <button type="button" data-text="I was shocked and amazed by the sudden news">Shocked</button>
+        </div>
+        <div class="meta">
+          <span id="count" aria-live="off">0 / 1000</span>
+          <button type="button" id="clear" class="link" hidden>Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="result" aria-live="polite" aria-label="Result">
+      <p id="empty" class="empty">Your result will appear here as you type.</p>
+
+      <div id="output" hidden>
+        <p class="verdict">
+          <span id="emotion" class="emotion"></span>
+          <span id="confidence" class="confidence"></span>
+        </p>
+        <p id="unsure" class="unsure" hidden>The model isn't sure. Several emotions are close, so treat this as a guess.</p>
+
+        <div class="spread" id="spread" role="img" aria-label="Probability of each emotion"></div>
+        <ul class="scores" id="scores"></ul>
+
+        <p class="read"><span>What the model read:</span> <code id="cleaned"></code></p>
+      </div>
+
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>TF-IDF features with logistic regression, trained on 16,000 labeled sentences.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
