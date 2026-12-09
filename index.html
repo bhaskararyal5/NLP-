@@ -10,10 +10,12 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-emotion="none" data-max="1000">
+  <canvas id="mood" aria-hidden="true"></canvas>
+
   <main>
     <header>
       <h1>How does this sentence feel?</h1>
-      <p class="lede">Write a sentence about how you feel. The model reads it and tells you which emotion it expresses.</p>
+      <p class="lede">Write a sentence about how you feel. The model reads it as you type and tells you which emotion it expresses.</p>
     </header>
 
     <section aria-label="Your text">
@@ -22,11 +24,12 @@
       <div class="tools">
         <div class="examples" id="examples">
           <button type="button" data-text="I feel so happy and grateful for everything today">Happy</button>
-          <button type="button" data-text="I am furious that they ignored my complaint again">Furious</button>
+          <button type="button" data-text="I feel so angry and irritated about this">Angry</button>
           <button type="button" data-text="I feel terrified walking home alone at night">Terrified</button>
           <button type="button" data-text="I miss her so much and feel completely hopeless">Heartbroken</button>
           <button type="button" data-text="I feel so loved and cared for by my family">Loved</button>
           <button type="button" data-text="I was shocked and amazed by the sudden news">Shocked</button>
+          <button type="button" id="random" class="alt">Surprise me</button>
         </div>
         <div class="meta">
           <span id="count" aria-live="off">0 / 1000</span>
@@ -45,13 +48,24 @@
         </p>
         <p id="unsure" class="unsure" hidden>The model isn't sure. Several emotions are close, so treat this as a guess.</p>
 
-        <div class="spread" id="spread" role="img" aria-label="Probability of each emotion"></div>
+        <div class="spread" id="spread" role="group" aria-label="Probability of each emotion"></div>
         <ul class="scores" id="scores"></ul>
 
-        <p class="read"><span>What the model read:</span> <code id="cleaned"></code></p>
+        <div class="read">
+          <p class="read-head">Words pointing to <strong id="focusName"></strong>. Select another emotion above to see its words.</p>
+          <p id="words" class="words"></p>
+        </div>
       </div>
 
       <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="recentWrap" class="recent" aria-label="Recent sentences" hidden>
+      <div class="recent-head">
+        <h2>Recent</h2>
+        <button type="button" id="clearRecent" class="link">Clear history</button>
+      </div>
+      <ul id="recent"></ul>
     </section>
   </main>
 

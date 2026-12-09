@@ -28,6 +28,31 @@ def clean(text):
     return " ".join(w for w in text.split() if w not in stop_words)
 
 
+vocab = vectorizer.vocabulary_
+class_labels = [labels[int(c)] for c in model.classes_]
+
+
+def explain(text, features):
+    """For every word of the original text, how much it pushed toward each emotion."""
+    pieces = [(raw, clean(raw)) for raw in text.split()]
+    counts = {}
+    for _, c in pieces:
+        counts[c] = counts.get(c, 0) + 1
+    row = features.tocsr()
+    words = []
+    for raw, c in pieces:
+        if not c:
+            words.append({"word": raw, "kind": "skipped"})        # stop word / symbols
+        elif c not in vocab:
+            words.append({"word": raw, "kind": "unknown"})        # never seen in training
+        else:
+            j, value, n = vocab[c], row[0, vocab[c]], counts[c]
+            contrib = {lab: round(float(model.coef_[k, j] * value / n), 4)
+                       for k, lab in enumerate(class_labels)}
+            words.append({"word": raw, "kind": "word", "contrib": contrib})
+    return words
+
+
 app = Flask(__name__)
 
 
@@ -70,7 +95,8 @@ def predict():
         key=lambda s: -s["score"],
     )
     return jsonify(emotion=scores[0]["label"], confidence=scores[0]["score"],
-                   uncertain=scores[0]["score"] < 0.40, scores=scores, cleaned=cleaned)
+                   uncertain=scores[0]["score"] < 0.40, scores=scores, cleaned=cleaned,
+                   words=explain(text, features))
 
 
 if __name__ == "__main__":
